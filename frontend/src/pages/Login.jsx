@@ -138,6 +138,9 @@ const LoginPage = () => {
             <input name="email" type="email" placeholder="Email Address" onChange={handleChange} required />
             <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
             <button type="submit" className="submit-btn">Sign Up</button>
+            <div className="mobile-toggle" onClick={() => setIsSignUpActive(false)}>
+              Already have an account? Sign In
+            </div>
           </form>
         </div>
 
@@ -181,6 +184,9 @@ const LoginPage = () => {
               <input name="email" type="email" placeholder="Email Address" onChange={handleChange} required />
               <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
               <button type="submit" className="submit-btn">Sign In</button>
+              <div className="mobile-toggle" onClick={() => setIsSignUpActive(true)}>
+                Don't have an account? Sign Up
+              </div>
             </form>
           )}
 
@@ -235,6 +241,9 @@ const LoginPage = () => {
                   <button type="submit" className="submit-btn">Verify & Login →</button>
                 </>
               )}
+              <div className="mobile-toggle" onClick={() => setIsSignUpActive(true)}>
+                Don't have an account? Sign Up
+              </div>
             </form>
           )}
         </div>
@@ -676,6 +685,19 @@ const LoginPage = () => {
           width: 100%;
           text-align: center;
           margin: 8px 0;
+        }
+
+        .mobile-toggle { display: none; }
+
+        @media (max-width: 768px) {
+          .container { min-height: 100vh; border-radius: 0; width: 100%; border: none; }
+          .form-container { width: 100%; }
+          .sign-in-container { left: 0; transform: translateX(0) !important; opacity: 1 !important; z-index: 5 !important; }
+          .sign-up-container { left: 0; transform: translateX(0) !important; opacity: 0 !important; z-index: 1 !important; }
+          .container.right-panel-active .sign-in-container { opacity: 0 !important; z-index: 1 !important; }
+          .container.right-panel-active .sign-up-container { opacity: 1 !important; z-index: 5 !important; }
+          .overlay-container { display: none; }
+          .mobile-toggle { display: block; margin-top: 20px; font-size: 0.9rem; color: #60a5fa; cursor: pointer; text-decoration: underline; font-weight: 700; }
         }
       `}</style>
     </>

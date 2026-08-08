@@ -98,6 +98,42 @@ export default function MenuPage() {
         .menu-item-row-hover:hover { background: rgba(139,94,60,0.06)!important; }
         .nav-link-menu { transition:color 0.2s; }
         .nav-link-menu:hover { color:#3d2310!important; }
+        
+        /* Mobile Layout Fixes */
+        @media (max-width: 768px) {
+          .mobile-col { flex-direction: column !important; }
+          .w-full-mobile { width: 100% !important; }
+          .h-auto-mobile { 
+            height: auto !important; 
+            position: relative !important; 
+            top: 0 !important; 
+            border-right: none !important;
+            border-bottom: 2px solid #ddd0bb;
+            display: flex;
+            flex-direction: row !important;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 12px 16px !important;
+          }
+          .h-auto-mobile::-webkit-scrollbar { display: none; }
+          
+          .h-auto-mobile > p { display: none; } /* hide 'Table of Contents' */
+          .h-auto-mobile > div { display: none; } /* hide decorative lines/buttons */
+          .menu-side-btn {
+            display: inline-flex !important;
+            width: auto !important;
+            padding: 8px 16px !important;
+            border-radius: 20px !important;
+            background: rgba(139,94,60,0.1) !important;
+            margin-right: 10px;
+          }
+          .menu-side-btn.active-cat {
+            background: #3d2310 !important;
+            color: #fff !important;
+          }
+          
+          .mobile-padding { padding: 20px 16px 100px !important; }
+        }
       `}</style>
 
       {/* ── Navbar ── */}

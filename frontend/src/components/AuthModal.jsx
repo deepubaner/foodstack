@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://foodstack-backend-x95p.onrender.com/api/auth";
 
 export default function AuthModal({ isOpen, onClose, onSuccess }) {
   const [authMode, setAuthMode] = useState("login");

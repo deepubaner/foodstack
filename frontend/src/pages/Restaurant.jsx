@@ -23,7 +23,7 @@ export default function Restaurant() {
   useRainbowBorder();
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/restaurants/${id}`)
+    axios.get(`https://foodstack-backend-x95p.onrender.com/api/restaurants/${id}`)
       .then(res => setRestaurant(res.data))
       .catch(err => console.error(err));
   }, [id]);

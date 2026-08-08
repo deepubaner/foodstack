@@ -41,7 +41,7 @@ export default function Dashboard() {
   const user = JSON.parse(localStorage.getItem("foodstackUser") || "null");
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/orders")
+    axios.get("https://foodstack-backend-x95p.onrender.com/api/orders")
       .then(res => { setOrders(res.data); setLoading(false); })
       .catch(() => setLoading(false));
   }, []);

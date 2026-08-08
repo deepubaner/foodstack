@@ -36,7 +36,7 @@ export default function MenuPage() {
   useRainbowBorder();
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/restaurants")
+    axios.get("https://foodstack-backend-x95p.onrender.com/api/restaurants")
       .then(res => {
         setRestaurants(res.data);
         setLoading(false);

@@ -64,7 +64,7 @@ export default function MyOrdersModal({ isOpen, onClose }) {
     setLoading(true);
     setError(null);
     try {
-      const res = await axios.get("http://localhost:5000/api/orders");
+      const res = await axios.get("https://foodstack-backend-x95p.onrender.com/api/orders");
       // Sort newest first
       const sorted = [...res.data].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
       setOrders(sorted);

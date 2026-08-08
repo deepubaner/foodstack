@@ -29,7 +29,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/restaurants")
+      .get("https://foodstack-backend-x95p.onrender.com/api/restaurants")
       .then((res) => setRestaurants(res.data))
       .catch((err) => console.error("API Error:", err));
   }, []);

@@ -207,10 +207,10 @@ export default function Front() {
 
         {/* Error State */}
         {error && (
-          <div style={{ textAlign: "center", padding: "60px 20px" }}>
-            <div style={{ fontSize: "3rem", marginBottom: "12px" }}>⚠️</div>
-            <h3 style={{ color: "#0a0a0a", fontWeight: 800 }}>Could not load restaurants</h3>
-            <p style={{ color: "#888", fontSize: "0.9rem" }}>Make sure the server is running on port 5000</p>
+          <div style={{ textAlign: "center", padding: "60px 0" }}>
+            <span style={{ fontSize: "3rem" }}>⚠️</span>
+            <h3 style={{ marginTop: "16px", color: "#333", fontSize: "1.4rem" }}>Could not load restaurants</h3>
+            <p style={{ color: "#888", fontSize: "0.9rem" }}>Our database might be asleep. Please try refreshing!</p>
           </div>
         )}
 

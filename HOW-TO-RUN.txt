@@ -1,0 +1,208 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║        🍕 FOODSTACK - HOW TO RUN THE PROJECT 🍔             ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+📋 PREREQUISITES
+═══════════════════════════════════════════════════════════════
+✓ Node.js installed (v14 or higher)
+✓ MongoDB installed and running
+✓ npm or yarn package manager
+
+
+🚀 OPTION 1: AUTOMATED START (WINDOWS)
+═══════════════════════════════════════════════════════════════
+
+Step 1: Install Dependencies (First Time Only)
+───────────────────────────────────────────────
+Double-click: install-dependencies.bat
+
+Wait for installation to complete...
+
+
+Step 2: Start MongoDB
+───────────────────────────────────────────────
+Open Command Prompt and run:
+> net start MongoDB
+
+
+Step 3: Start the Application
+───────────────────────────────────────────────
+Double-click: start-foodstack.bat
+
+Two terminal windows will open:
+  • Backend Server (Port 5000)
+  • Frontend Server (Port 5173)
+
+
+Step 4: Open Browser
+───────────────────────────────────────────────
+Navigate to: http://localhost:5173
+
+
+═══════════════════════════════════════════════════════════════
+
+
+🔧 OPTION 2: MANUAL START (ALL PLATFORMS)
+═══════════════════════════════════════════════════════════════
+
+Step 1: Install Backend Dependencies
+───────────────────────────────────────────────
+Open Terminal 1:
+> cd backend
+> npm install
+
+
+Step 2: Install Frontend Dependencies
+───────────────────────────────────────────────
+Open Terminal 2:
+> cd fronted
+> npm install
+
+
+Step 3: Start MongoDB
+───────────────────────────────────────────────
+Windows:
+> net start MongoDB
+
+Mac:
+> brew services start mongodb-community
+
+Linux:
+> sudo systemctl start mongod
+
+
+Step 4: Start Backend Server
+───────────────────────────────────────────────
+In Terminal 1 (keep running):
+> cd backend
+> npm start
+
+You should see:
+  ✅ MongoDB connected
+  🚀 Server running at http://localhost:5000
+
+
+Step 5: Start Frontend Server
+───────────────────────────────────────────────
+In Terminal 2 (keep running):
+> cd fronted
+> npm run dev
+
+You should see:
+  VITE v7.x.x  ready in xxx ms
+  ➜  Local:   http://localhost:5173/
+
+
+Step 6: Open Browser
+───────────────────────────────────────────────
+Navigate to: http://localhost:5173
+
+
+═══════════════════════════════════════════════════════════════
+
+
+🎯 WHAT YOU'LL SEE
+═══════════════════════════════════════════════════════════════
+
+1. LOGIN PAGE
+   • Beautiful 3D glassmorphism design
+   • Floating food particle animations
+   • Sign In / Sign Up forms
+   • "Skip Login" button (top-right)
+
+2. HOME PAGE
+   • Restaurant cards with 3D effects
+   • Search and filter functionality
+   • Shopping cart
+   • Animated buttons
+
+3. FEATURES TO TRY
+   • Hover over restaurant cards (3D lift effect)
+   • Click buttons (press-down animation)
+   • Search for dishes
+   • Add items to cart
+   • View cart sidebar
+
+
+═══════════════════════════════════════════════════════════════
+
+
+🔍 VERIFY EVERYTHING IS WORKING
+═══════════════════════════════════════════════════════════════
+
+✓ Backend Terminal shows:
+  ✅ MongoDB connected
+  🚀 Server running at http://localhost:5000
+
+✓ Frontend Terminal shows:
+  ➜  Local:   http://localhost:5173/
+
+✓ Browser shows:
+  Beautiful login page with animations
+
+✓ No errors in browser console (Press F12)
+
+
+═══════════════════════════════════════════════════════════════
+
+
+❌ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: MongoDB connection error
+Solution: Make sure MongoDB is running
+> net start MongoDB (Windows)
+> brew services start mongodb-community (Mac)
+
+Problem: Port 5000 already in use
+Solution: Kill the process or change port in backend/.env
+
+Problem: Login not working
+Solution: 
+1. Check backend is running
+2. Check MongoDB is connected
+3. Open browser console (F12) for errors
+
+Problem: Blank page
+Solution:
+1. Check frontend terminal for errors
+2. Clear browser cache (Ctrl+Shift+R)
+3. Restart frontend server
+
+For more help, see: TROUBLESHOOTING.md
+
+
+═══════════════════════════════════════════════════════════════
+
+
+📚 DOCUMENTATION FILES
+═══════════════════════════════════════════════════════════════
+
+README.md              - Complete project documentation
+START.md               - Detailed step-by-step guide
+TROUBLESHOOTING.md     - Solutions to common problems
+QUICK-REFERENCE.md     - Quick command reference
+CHANGES-MADE.md        - List of all improvements
+HOW-TO-RUN.txt         - This file
+
+
+═══════════════════════════════════════════════════════════════
+
+
+🎨 ENJOY THE EXPERIENCE!
+═══════════════════════════════════════════════════════════════
+
+• 3D glassmorphism design
+• Animated buttons with depth
+• Floating food particles
+• Neon glow effects
+• Smooth transitions
+• Professional UI/UX
+
+Happy ordering! 🍕🍔🍜🌮🍣
+
+
+═══════════════════════════════════════════════════════════════

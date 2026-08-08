@@ -1,0 +1,58 @@
+/* ── FoodStack Front Page — Clean Professional Styles ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  background: #fff;
+  color: #0a0a0a;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* Shimmer skeleton animation */
+@keyframes shimmer {
+  0% { background-color: #f0f0f0; }
+  50% { background-color: #e8e8e8; }
+  100% { background-color: #f0f0f0; }
+}
+
+/* Spinner */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse for live dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Category pills scrollbar hidden */
+.category-scroll::-webkit-scrollbar { display: none; }
+
+/* Card hover (applied via JS for React inline styles) */
+.restaurant-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { padding: 0 16px !important; }
+  .hero-section { padding: 90px 16px 48px !important; }
+  .content-area { padding: 24px 16px 100px !important; }
+}

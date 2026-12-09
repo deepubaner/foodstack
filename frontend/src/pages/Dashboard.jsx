@@ -41,9 +41,27 @@ export default function Dashboard() {
   const user = JSON.parse(localStorage.getItem("foodstackUser") || "null");
 
   useEffect(() => {
-    axios.get("https://foodstack-backend-x95p.onrender.com/api/orders")
-      .then(res => { setOrders(res.data); setLoading(false); })
-      .catch(() => setLoading(false));
+    const fetchOrders = async () => {
+      try {
+        let res;
+        try {
+          // Try local first
+          res = await axios.get("http://localhost:5000/api/orders", { timeout: 3000 });
+        } catch (localError) {
+          console.log("Local backend not available, trying remote...");
+          // Fallback to remote
+          res = await axios.get("https://foodstack-backend-x95p.onrender.com/api/orders", { timeout: 10000 });
+        }
+        
+        setOrders(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Failed to fetch orders:", err);
+        setLoading(false);
+      }
+    };
+    
+    fetchOrders();
   }, []);
 
   const totalOrders = orders.length + 14;

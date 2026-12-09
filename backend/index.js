@@ -18,9 +18,20 @@ app.use("/api/auth", authRoutes); // ✅ Make sure this path matches your fronte
 
 
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URI, {
+  serverSelectionTimeoutMS: 5000,
+  socketTimeoutMS: 45000,
+})
   .then(() => console.log("✅ MongoDB connected"))
-  .catch(err => console.error(err));
+  .catch(err => {
+    console.error("❌ MongoDB connection failed:", err.message);
+    console.log("\n⚠️  SOLUTION:");
+    console.log("1. Check your internet connection");
+    console.log("2. Verify MongoDB URI in .env file");
+    console.log("3. Or use local MongoDB (see TROUBLESHOOTING.md)");
+    console.log("\nServer is running but database is not connected!");
+    console.log("API calls will fail until database connects.\n");
+  });
 
 app.get('/', (req, res) => {
   res.send("Zomato Backend Running");

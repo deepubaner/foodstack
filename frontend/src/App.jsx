@@ -28,10 +28,27 @@ function App() {
   }, []);
 
   useEffect(() => {
-    axios
-      .get("https://foodstack-backend-x95p.onrender.com/api/restaurants")
-      .then((res) => setRestaurants(res.data))
-      .catch((err) => console.error("API Error:", err));
+    const fetchRestaurants = async () => {
+      try {
+        let res;
+        try {
+          // Try local backend first
+          res = await axios.get("http://localhost:5000/api/restaurants", { timeout: 3000 });
+        } catch (localError) {
+          console.log("Local backend not available, trying remote...");
+          // Fallback to remote
+          res = await axios.get("https://foodstack-backend-x95p.onrender.com/api/restaurants", { timeout: 10000 });
+        }
+        
+        setRestaurants(res.data);
+      } catch (err) {
+        console.error("API Error:", err);
+        // Show error state
+        setRestaurants([]);
+      }
+    };
+    
+    fetchRestaurants();
   }, []);
 
   const filteredRestaurants = restaurants.filter((r) => {

@@ -22,9 +22,31 @@ export default function Front() {
 
   useEffect(() => {
     setLoading(true);
-    axios.get("https://foodstack-backend-x95p.onrender.com/api/restaurants")
-      .then((res) => { setRestaurants(res.data); setLoading(false); })
-      .catch((err) => { setError(err.message); setLoading(false); });
+    setError(null);
+    
+    // Try local backend first, fallback to remote
+    const fetchRestaurants = async () => {
+      try {
+        let res;
+        try {
+          // Try local first
+          res = await axios.get("http://localhost:5000/api/restaurants", { timeout: 3000 });
+        } catch (localError) {
+          console.log("Local backend not available, trying remote...");
+          // Fallback to remote
+          res = await axios.get("https://foodstack-backend-x95p.onrender.com/api/restaurants", { timeout: 10000 });
+        }
+        
+        setRestaurants(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Failed to fetch restaurants:", err);
+        setError(err.message);
+        setLoading(false);
+      }
+    };
+    
+    fetchRestaurants();
 
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", onScroll);
@@ -207,10 +229,51 @@ export default function Front() {
 
         {/* Error State */}
         {error && (
-          <div style={{ textAlign: "center", padding: "60px 0" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", background: "#fff", borderRadius: "16px", border: "2px solid #fee", margin: "20px 0" }}>
             <span style={{ fontSize: "3rem" }}>⚠️</span>
-            <h3 style={{ marginTop: "16px", color: "#333", fontSize: "1.4rem" }}>Could not load restaurants</h3>
-            <p style={{ color: "#888", fontSize: "0.9rem" }}>Our database might be asleep. Please try refreshing!</p>
+            <h3 style={{ marginTop: "16px", color: "#0a0a0a", fontSize: "1.4rem", fontWeight: 800 }}>Could not load restaurants</h3>
+            <p style={{ color: "#888", fontSize: "0.9rem", maxWidth: "400px", margin: "12px auto 20px" }}>
+              Backend server might not be running. Please start the backend first!
+            </p>
+            <div style={{ background: "#f5f5f5", borderRadius: "12px", padding: "16px", maxWidth: "500px", margin: "0 auto 20px", textAlign: "left" }}>
+              <div style={{ fontSize: "0.85rem", color: "#666", fontWeight: 600, marginBottom: "8px" }}>Quick Fix:</div>
+              <div style={{ fontSize: "0.82rem", color: "#888", lineHeight: 1.6 }}>
+                1. Double-click <strong>START-BACKEND.bat</strong><br/>
+                2. Wait for "MongoDB connected"<br/>
+                3. Refresh this page
+              </div>
+            </div>
+            <button
+              onClick={() => window.location.reload()}
+              style={{
+                padding: "12px 28px",
+                background: "#0a0a0a",
+                color: "#fff",
+                border: "none",
+                borderRadius: "10px",
+                fontWeight: 700,
+                fontSize: "0.9rem",
+                cursor: "pointer",
+                marginRight: "10px"
+              }}
+            >
+              Refresh Page
+            </button>
+            <button
+              onClick={() => { setSearchText(""); setSelectedType("All"); setError(null); }}
+              style={{
+                padding: "12px 28px",
+                background: "#fff",
+                color: "#0a0a0a",
+                border: "1.5px solid #e0e0e0",
+                borderRadius: "10px",
+                fontWeight: 700,
+                fontSize: "0.9rem",
+                cursor: "pointer"
+              }}
+            >
+              Clear Filters
+            </button>
           </div>
         )}
 

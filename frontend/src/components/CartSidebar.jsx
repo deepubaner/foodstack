@@ -30,14 +30,33 @@ export default function CartSidebar() {
       date: new Date().toISOString()
     };
 
-    try {
-      const res = await fetch("https://foodstack-backend-x95p.onrender.com/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+    console.log("Placing order:", payload);
 
-      if (!res.ok) throw new Error("Server error");
+    try {
+      // Try local backend first, then remote
+      let res;
+      try {
+        res = await fetch("http://localhost:5000/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (localErr) {
+        console.log("Local backend not available, trying remote...");
+        res = await fetch("https://foodstack-backend-x95p.onrender.com/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.message || `Server error: ${res.status}`);
+      }
+
+      const result = await res.json();
+      console.log("Order placed successfully:", result);
 
       setOrderSuccess(true);
       dispatch({ type: "CLEAR" });
@@ -48,7 +67,8 @@ export default function CartSidebar() {
         setIsOrdersModalOpen(true);
       }, 2000);
     } catch (e) {
-      alert("❌ Order failed: " + e.message);
+      console.error("Order placement error:", e);
+      alert("❌ Order failed: " + e.message + "\n\nMake sure backend server is running!");
     }
   };
 

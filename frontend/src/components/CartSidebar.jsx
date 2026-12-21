@@ -25,7 +25,7 @@ export default function CartSidebar() {
 
   const processOrder = async () => {
     const payload = {
-      items: cart.map(({ _id, name, qty, price }) => ({ _id, name, qty, price })),
+      items: cart.map(({ name, qty, price }) => ({ name, qty, price })),
       total,
       date: new Date().toISOString()
     };

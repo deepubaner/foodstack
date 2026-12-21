@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 
-const API_URL = "https://foodstack-backend-x95p.onrender.com/api/auth";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/auth`;
 
 export default function AuthModal({ isOpen, onClose, onSuccess }) {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -177,38 +177,42 @@ const styles = {
     left: "50%",
     transform: "translate(-50%, -50%)",
     background: "#fff",
-    borderRadius: "16px",
-    padding: "32px",
+    borderRadius: window.innerWidth <= 480 ? "12px" : "16px",
+    padding: window.innerWidth <= 480 ? "24px" : "32px",
     width: "90%",
     maxWidth: "420px",
+    maxHeight: "90vh",
+    overflowY: "auto",
     zIndex: 10001,
     boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
     fontFamily: "'Inter', sans-serif"
   },
   closeBtn: {
     position: "absolute",
-    top: "16px",
-    right: "16px",
+    top: window.innerWidth <= 480 ? "12px" : "16px",
+    right: window.innerWidth <= 480 ? "12px" : "16px",
     background: "#f5f5f5",
     border: "none",
-    width: "32px",
-    height: "32px",
+    width: window.innerWidth <= 480 ? "28px" : "32px",
+    height: window.innerWidth <= 480 ? "28px" : "32px",
+    minHeight: "28px",
+    minWidth: "28px",
     borderRadius: "50%",
     cursor: "pointer",
-    fontSize: "1.2rem",
+    fontSize: window.innerWidth <= 480 ? "1rem" : "1.2rem",
     color: "#666",
     display: "flex",
     alignItems: "center",
     justifyContent: "center"
   },
   title: {
-    fontSize: "1.5rem",
+    fontSize: window.innerWidth <= 480 ? "1.3rem" : "1.5rem",
     fontWeight: 800,
     color: "#0a0a0a",
     marginBottom: "8px"
   },
   subtitle: {
-    fontSize: "0.9rem",
+    fontSize: window.innerWidth <= 480 ? "0.85rem" : "0.9rem",
     color: "#777",
     marginBottom: "24px"
   },
@@ -222,16 +226,17 @@ const styles = {
   },
   tab: {
     flex: 1,
-    padding: "10px",
+    padding: window.innerWidth <= 480 ? "8px" : "10px",
     background: "none",
     border: "none",
     borderRadius: "8px",
-    fontSize: "0.88rem",
+    fontSize: window.innerWidth <= 480 ? "0.82rem" : "0.88rem",
     fontWeight: 700,
     color: "#666",
     cursor: "pointer",
     transition: "all 0.2s",
-    fontFamily: "'Inter', sans-serif"
+    fontFamily: "'Inter', sans-serif",
+    minHeight: "40px"
   },
   tabActive: {
     background: "#2563eb",
@@ -243,34 +248,38 @@ const styles = {
     gap: "12px"
   },
   input: {
-    padding: "12px 16px",
+    padding: window.innerWidth <= 480 ? "11px 14px" : "12px 16px",
     border: "2px solid #e0e0e0",
     borderRadius: "10px",
-    fontSize: "0.95rem",
+    fontSize: window.innerWidth <= 480 ? "14px" : "0.95rem",
     fontFamily: "'Inter', sans-serif",
     outline: "none",
-    transition: "border 0.2s"
+    transition: "border 0.2s",
+    minHeight: "44px"
   },
   otpRow: {
     display: "flex",
-    gap: "8px"
+    gap: "8px",
+    flexWrap: window.innerWidth <= 360 ? "wrap" : "nowrap"
   },
   sendOtpBtn: {
-    padding: "0 18px",
+    padding: window.innerWidth <= 480 ? "0 14px" : "0 18px",
     background: "#2563eb",
     color: "#fff",
     border: "none",
     borderRadius: "10px",
     fontWeight: 700,
-    fontSize: "0.85rem",
+    fontSize: window.innerWidth <= 480 ? "0.8rem" : "0.85rem",
     cursor: "pointer",
     whiteSpace: "nowrap",
-    fontFamily: "'Inter', sans-serif"
+    fontFamily: "'Inter', sans-serif",
+    minHeight: "44px",
+    minWidth: window.innerWidth <= 360 ? "100%" : "auto"
   },
   otpInput: {
     textAlign: "center",
-    letterSpacing: "8px",
-    fontSize: "1.3rem",
+    letterSpacing: window.innerWidth <= 480 ? "6px" : "8px",
+    fontSize: window.innerWidth <= 480 ? "1.2rem" : "1.3rem",
     fontWeight: 800,
     color: "#2563eb"
   },
@@ -280,25 +289,27 @@ const styles = {
     color: "#2563eb",
     padding: "10px 14px",
     borderRadius: "8px",
-    fontSize: "0.88rem",
+    fontSize: window.innerWidth <= 480 ? "0.82rem" : "0.88rem",
     fontWeight: 700,
-    textAlign: "center"
+    textAlign: "center",
+    wordBreak: "break-word"
   },
   submitBtn: {
-    padding: "14px",
+    padding: window.innerWidth <= 480 ? "12px" : "14px",
     background: "#0a0a0a",
     color: "#fff",
     border: "none",
     borderRadius: "10px",
     fontWeight: 800,
-    fontSize: "0.95rem",
+    fontSize: window.innerWidth <= 480 ? "0.9rem" : "0.95rem",
     cursor: "pointer",
     marginTop: "8px",
-    fontFamily: "'Inter', sans-serif"
+    fontFamily: "'Inter', sans-serif",
+    minHeight: "44px"
   },
   toggle: {
     textAlign: "center",
-    fontSize: "0.88rem",
+    fontSize: window.innerWidth <= 480 ? "0.82rem" : "0.88rem",
     color: "#777",
     marginTop: "16px"
   },

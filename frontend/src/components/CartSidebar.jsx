@@ -32,8 +32,10 @@ export default function CartSidebar() {
 
     console.log("Placing order:", payload);
 
+    const BACKEND = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
     try {
-      const res = await fetch("https://foodstack-backend-x95p.onrender.com/api/orders", {
+      const res = await fetch(`${BACKEND}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)

@@ -14,10 +14,9 @@ export default function MyOrdersModal({ isOpen, onClose }) {
   const fetchOrders = async () => {
     setLoading(true);
     setError(null);
+    const BACKEND = import.meta.env.VITE_API_URL || "http://localhost:5000";
     try {
-      // Try local backend first, then remote
-      let res = await fetch("http://localhost:5000/api/orders").catch(() => 
-        fetch("https://foodstack-backend-x95p.onrender.com/api/orders")
+      let res = await fetch(`${BACKEND}/api/orders`);
       );
       
       if (!res.ok) {
@@ -146,10 +145,10 @@ const styles = {
     left: "50%",
     transform: "translate(-50%, -50%)",
     background: "#fff",
-    borderRadius: "16px",
-    width: "90%",
+    borderRadius: window.innerWidth <= 480 ? "12px" : "16px",
+    width: window.innerWidth <= 768 ? "95%" : "90%",
     maxWidth: "600px",
-    maxHeight: "85vh",
+    maxHeight: window.innerWidth <= 768 ? "90vh" : "85vh",
     zIndex: 10001,
     boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
     fontFamily: "'Inter', sans-serif",
@@ -160,37 +159,39 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    padding: "24px 24px 16px",
+    padding: window.innerWidth <= 480 ? "16px 16px 12px" : "24px 24px 16px",
     borderBottom: "1px solid #f0f0f0"
   },
   closeBtn: {
     background: "#f5f5f5",
     border: "none",
-    width: "32px",
-    height: "32px",
+    width: window.innerWidth <= 480 ? "28px" : "32px",
+    height: window.innerWidth <= 480 ? "28px" : "32px",
+    minHeight: "28px",
+    minWidth: "28px",
     borderRadius: "50%",
     cursor: "pointer",
-    fontSize: "1.2rem",
+    fontSize: window.innerWidth <= 480 ? "1rem" : "1.2rem",
     color: "#666",
     display: "flex",
     alignItems: "center",
     justifyContent: "center"
   },
   title: {
-    fontSize: "1.4rem",
+    fontSize: window.innerWidth <= 480 ? "1.2rem" : "1.4rem",
     fontWeight: 800,
     color: "#0a0a0a",
     margin: 0
   },
   subtitle: {
-    fontSize: "0.85rem",
+    fontSize: window.innerWidth <= 480 ? "0.78rem" : "0.85rem",
     color: "#777",
     margin: "4px 0 0"
   },
   content: {
     flex: 1,
     overflowY: "auto",
-    padding: "20px 24px"
+    padding: window.innerWidth <= 480 ? "16px" : "20px 24px"
   },
   loading: {
     display: "flex",

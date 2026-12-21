@@ -33,22 +33,11 @@ export default function CartSidebar() {
     console.log("Placing order:", payload);
 
     try {
-      // Try local backend first, then remote
-      let res;
-      try {
-        res = await fetch("http://localhost:5000/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (localErr) {
-        console.log("Local backend not available, trying remote...");
-        res = await fetch("https://foodstack-backend-x95p.onrender.com/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      }
+      const res = await fetch("https://foodstack-backend-x95p.onrender.com/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
 
       if (!res.ok) {
         const errorData = await res.json().catch(() => ({}));
@@ -110,7 +99,9 @@ export default function CartSidebar() {
 
       {/* Cart Drawer */}
       <div style={{
-        position: "fixed", top: 0, right: 0, height: "100vh", width: 380,
+        position: "fixed", top: 0, right: 0, height: "100vh", 
+        width: window.innerWidth <= 480 ? "100vw" : window.innerWidth <= 768 ? "90vw" : 380,
+        maxWidth: 420,
         background: "#fff", zIndex: 1200,
         transform: isOpen ? "translateX(0)" : "translateX(100%)",
         transition: "transform 0.35s cubic-bezier(0.4,0,0.2,1)",
@@ -273,11 +264,12 @@ export default function CartSidebar() {
 const styles = {
   floatingGroup: {
     position: "fixed",
-    bottom: 24,
-    right: 24,
+    bottom: window.innerWidth <= 768 ? 16 : 24,
+    right: window.innerWidth <= 768 ? 16 : 24,
     display: "flex",
+    flexDirection: window.innerWidth <= 480 ? "column-reverse" : "row",
     alignItems: "center",
-    gap: "10px",
+    gap: window.innerWidth <= 480 ? "8px" : "10px",
     zIndex: 1001,
     fontFamily: "'Inter', 'Outfit', sans-serif"
   },
@@ -285,13 +277,13 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: "7px",
-    height: 46,
-    padding: "0 18px",
-    borderRadius: "23px",
+    height: window.innerWidth <= 768 ? 42 : 46,
+    padding: window.innerWidth <= 480 ? "0 14px" : "0 18px",
+    borderRadius: window.innerWidth <= 768 ? "21px" : "23px",
     background: "#0a0a0a",
     color: "#fff",
     border: "none",
-    fontSize: "0.88rem",
+    fontSize: window.innerWidth <= 480 ? "0.8rem" : "0.88rem",
     fontWeight: 700,
     cursor: "pointer",
     boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
@@ -302,8 +294,8 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: 52,
-    height: 52,
+    width: window.innerWidth <= 768 ? 48 : 52,
+    height: window.innerWidth <= 768 ? 48 : 52,
     borderRadius: "50%",
     background: "#0a0a0a",
     color: "#fff",
@@ -333,13 +325,13 @@ const styles = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: "18px 20px",
+    padding: window.innerWidth <= 480 ? "14px 16px" : "18px 20px",
     borderBottom: "1px solid #f0f0f0",
     background: "#fff"
   },
   drawerHeaderIcon: {
-    width: 36,
-    height: 36,
+    width: window.innerWidth <= 480 ? 32 : 36,
+    height: window.innerWidth <= 480 ? 32 : 36,
     borderRadius: "10px",
     background: "#f5f5f5",
     display: "flex",
@@ -378,11 +370,12 @@ const styles = {
   cartItem: {
     display: "flex",
     alignItems: "center",
-    gap: "12px",
-    padding: "14px",
+    gap: window.innerWidth <= 480 ? "8px" : "12px",
+    padding: window.innerWidth <= 480 ? "10px" : "14px",
     background: "#fafafa",
     borderRadius: "12px",
-    border: "1px solid #f0f0f0"
+    border: "1px solid #f0f0f0",
+    flexWrap: window.innerWidth <= 360 ? "wrap" : "nowrap"
   },
   itemVeg: {
     width: 16,
@@ -427,7 +420,7 @@ const styles = {
   },
   billArea: {
     borderTop: "8px solid #f5f5f5",
-    padding: "18px 20px 20px",
+    padding: window.innerWidth <= 480 ? "14px 16px 16px" : "18px 20px 20px",
     background: "#fff"
   },
   billTitle: {
@@ -456,18 +449,19 @@ const styles = {
   },
   checkoutBtn: {
     width: "100%",
-    padding: "15px",
+    padding: window.innerWidth <= 480 ? "13px" : "15px",
     background: "#0a0a0a",
     color: "#fff",
     border: "none",
     borderRadius: "12px",
     fontWeight: 800,
-    fontSize: "0.97rem",
+    fontSize: window.innerWidth <= 480 ? "0.9rem" : "0.97rem",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     letterSpacing: "0.2px",
-    transition: "all 0.2s"
+    transition: "all 0.2s",
+    minHeight: "44px"
   }
 };

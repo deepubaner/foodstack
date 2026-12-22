@@ -77,7 +77,7 @@ body::after {
 
 @keyframes floatingFood {
   0% { transform: translateY(0) rotate(0deg); }
-  100% { transform: translateY(100vh) rotate(360deg); }
+  100% { transform: translateY(100vh) rotate(360deg); } 
 }
 
 /* Custom Scrollbar */
@@ -414,5 +414,186 @@ body::after {
     var(--glass-shadow),
     0 0 40px rgba(37, 99, 235, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE STYLES
+   ========================================== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .glass-navbar {
+    padding: 12px 20px;
+    top: 10px;
+    border-radius: 18px;
+  }
+  
+  .card-3d {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+  
+  .glass-panel {
+    padding: 1.2rem;
+    border-radius: 14px;
+  }
+  
+  .btn-3d, .btn-3d-secondary {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  /* Base font size adjustments */
+  body {
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+  
+  /* Prevent horizontal scroll */
+  * {
+    max-width: 100%;
+  }
+  
+  /* Animated background adjustments */
+  body::before {
+    animation: none; /* Reduce animations on mobile for performance */
+  }
+  
+  body::after {
+    font-size: 1.5rem;
+    letter-spacing: 40px;
+  }
+  
+  /* Glass Navbar mobile */
+  .glass-navbar {
+    position: sticky;
+    top: 8px;
+    padding: 10px 16px;
+    margin: 0 8px 1.5rem;
+    border-radius: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  /* Cards mobile */
+  .card-3d {
+    padding: 0.9rem;
+    border-radius: 12px;
+    margin: 0 8px;
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-6px) scale(1.02);
+  }
+  
+  .glass-panel {
+    padding: 1rem;
+    border-radius: 12px;
+    margin: 0 8px;
+  }
+  
+  /* Buttons mobile */
+  .btn-3d, .btn-3d-secondary, .btn-3d-blue {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    min-height: 44px; /* Touch-friendly minimum */
+    width: 100%;
+    transform: translateY(-2px);
+  }
+  
+  .btn-3d:hover, .btn-3d-secondary:hover, .btn-3d-blue:hover {
+    transform: translateY(-3px);
+  }
+  
+  .btn-3d:active, .btn-3d-secondary:active, .btn-3d-blue:active {
+    transform: translateY(1px);
+  }
+  
+  /* Inputs mobile - prevent zoom on iOS */
+  .glass-input, .glass-select {
+    padding: 12px 14px;
+    font-size: 16px; /* Prevents iOS zoom */
+    border-radius: 10px;
+    width: 100%;
+  }
+  
+  /* Grid layouts to single column */
+  .grid,
+  [style*="display: grid"],
+  [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Neon glow effects - reduce on mobile */
+  .neon-glow,
+  .neon-glow-blue {
+    text-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+  }
+  
+  /* Scrollbar mobile */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+  
+  .glass-navbar {
+    top: 5px;
+    margin: 0 5px 1rem;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+  
+  .card-3d {
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin: 0 5px;
+  }
+  
+  .glass-panel {
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin: 0 5px;
+  }
+  
+  .btn-3d, .btn-3d-secondary, .btn-3d-blue {
+    padding: 11px 18px;
+    font-size: 0.8rem;
+    min-height: 42px;
+  }
+  
+  .glass-input, .glass-select {
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+  
+  body::after {
+    font-size: 1.2rem;
+    letter-spacing: 30px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .glass-navbar {
+    position: relative;
+    top: 0;
+    margin-bottom: 1rem;
+  }
+  
+  body::after {
+    display: none; /* Hide floating food on landscape */
+  }
 }
 

@@ -17,7 +17,6 @@ export default function MyOrdersModal({ isOpen, onClose }) {
     const BACKEND = import.meta.env.VITE_API_URL || "http://localhost:5000";
     try {
       let res = await fetch(`${BACKEND}/api/orders`);
-      );
       
       if (!res.ok) {
         throw new Error(`Server error: ${res.status}`);
